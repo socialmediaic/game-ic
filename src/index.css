@@ -1,0 +1,184 @@
+:root {
+  --bg-dark: #111111;
+  --bg-panel: #1c1c1c;
+  --primary: #e4000b;
+  --primary-hover: #b30009;
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --success: #10b981;
+  --error: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.animated-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 50%, #1c1c1c 0%, #111111 100%);
+}
+
+
+.glass-panel {
+  background: var(--bg-panel);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  width: 100%;
+}
+
+.glass-button {
+  background: var(--primary);
+  border: none;
+  border-radius: 8px; 
+  color: white;
+  padding: 0.8rem 1.5rem; 
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem; 
+  font-weight: 600; 
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.glass-button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.glass-input {
+  width: 100%; 
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  border-radius: 8px;
+  padding: 0.8rem; 
+  color: white; 
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem; 
+  outline: none; 
+  transition: all 0.3s ease;
+  margin-bottom: 1.5rem;
+}
+.glass-input:focus { 
+  border-color: var(--primary); 
+}
+
+h1 { font-size: 2rem; font-weight: 600; margin-bottom: 1rem; text-align: center; letter-spacing: -0.02em; }
+h2 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.8rem; text-align: center; }
+p { font-size: 0.95rem; color: var(--text-muted); text-align: center; line-height: 1.5; font-weight: 300; }
+
+.app-container { 
+  width: 100%; 
+  max-width: 600px; 
+  padding: 1rem; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center;
+  min-height: 100vh; 
+}
+
+.game-header { 
+  display: flex; justify-content: space-between; align-items: center; 
+  margin-bottom: 1.5rem; padding: 0.8rem 1.2rem; 
+  background: #111111; border-radius: 8px; 
+  border: 1px solid rgba(255,255,255,0.1); 
+}
+.progress-text, .score-text, .timer-text { font-weight: 400; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+.timer-text { color: var(--primary); }
+
+/* juego 1 */
+.scanner-wrapper {
+  position: relative; height: 350px; border-radius: 8px; overflow: hidden;
+  background: #000; border: 1px solid rgba(255,255,255,0.2);
+  touch-action: none;
+}
+.scanner-content {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: url('data:image/svg+xml;utf8,<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" fill="%23111111"/><path d="M0 0h40v40H0z" fill="none"/><circle cx="20" cy="20" r="2" fill="%23222222"/></svg>');
+  -webkit-mask-image: radial-gradient(circle 120px at var(--mouse-x, 50%) var(--mouse-y, 50%), black 0%, transparent 100%);
+  mask-image: radial-gradient(circle 120px at var(--mouse-x, 50%) var(--mouse-y, 50%), black 0%, transparent 100%);
+}
+.hidden-item {
+  position: absolute; padding: 0.8rem 1.2rem; background: var(--bg-panel); 
+  border: 2px solid var(--primary);
+  border-radius: 8px; font-weight: 500; cursor: pointer; color: white;
+  font-size: 0.95rem; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* juego 2 */
+.tinder-container { position: relative; height: 300px; display: flex; justify-content: center; align-items: center; overflow: hidden;}
+.swipe-card {
+  position: absolute; width: 240px; height: 260px; 
+  background: #111111; 
+  border: 2px solid rgba(255,255,255,0.2); border-radius: 12px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8); cursor: grab; padding: 1.5rem; text-align: center;
+}
+.swipe-card:active { cursor: grabbing; border-color: var(--primary); }
+.zone-indicator {
+  position: absolute; top: 0; bottom: 0; width: 100px; display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 1.2rem; color: rgba(255,255,255,0.2); transition: color 0.3s;
+  letter-spacing: 2px; writing-mode: vertical-rl; text-orientation: mixed;
+}
+.zone-indicator.left { left: 0; border-right: 1px dashed rgba(255,255,255,0.1); transform: rotate(180deg); }
+.zone-indicator.right { right: 0; border-left: 1px dashed rgba(255,255,255,0.1); }
+
+/* juego 3 */
+.circuit-container {
+  position: relative; height: 350px; border-radius: 8px; background: #111111;
+  border: 1px solid rgba(255,255,255,0.1); overflow: hidden;
+  transition: background-color 0.1s;
+}
+.circuit-container.electrocuted {
+  animation: flashRed 0.1s infinite;
+}
+@keyframes flashRed {
+  0% { background-color: #111111; }
+  50% { background-color: var(--primary); }
+  100% { background-color: #111111; }
+}
+
+.circuit-node {
+  position: absolute; width: 110px; padding: 0.6rem 0.5rem; text-align: center;
+  background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px; font-weight: 400; font-size: 0.8rem;
+}
+.plug {
+  position: absolute; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--primary); cursor: grab; z-index: 10;
+  display: flex; justify-content: center; align-items: center;
+  border: 2px solid white;
+  color: white; font-size: 0.9rem;
+}
+.plug:active { cursor: grabbing; transform: scale(1.1); }
+
+/* juego 4 */
+.fishing-container {
+  position: relative; height: 350px; border-radius: 8px; background: #111111;
+  border: 1px solid rgba(255,255,255,0.1); overflow: hidden;
+}
+.fish-bubble {
+  position: absolute; padding: 0.6rem 1rem; background: var(--bg-panel);
+  border: 2px solid var(--primary); border-radius: 20px;
+  cursor: pointer; color: white; font-weight: 500;
+  text-align: center; display: flex; align-items: center; gap: 0.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  font-size: 0.85rem; width: 160px;
+}
+.fish-bubble:hover { transform: scale(1.05); }
